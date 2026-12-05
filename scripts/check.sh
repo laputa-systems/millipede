@@ -13,7 +13,7 @@ echo "== audit =="
 mods='((private|protected|public|noncomputable|unsafe|partial|nonrec|meta)[[:space:]]+)*'
 axiom_re="(^|-/|;)[[:space:]]*(@\\[[^]]*\\][[:space:]]*)*${mods}axiom\\b"
 if grep -rnE "\\bsorry\\b|${axiom_re}|native_decide" --include='*.lean' Millipede Tests Mpc.lean 2>/dev/null \
-     | grep -vE '^\S+:[0-9]+:\s*--' ; then
+     | grep -vE '^[^[:space:]]+:[0-9]+:[[:space:]]*--' ; then
   echo "audit: forbidden sorry/axiom/native_decide found"; exit 1
 fi
 if [ -x scripts/audit.sh ]; then scripts/audit.sh; fi

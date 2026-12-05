@@ -258,7 +258,7 @@ for f in hello two three; do
   if [ "$d" = "$(cat "$m")" ]; then note "$f: independent checker agrees with the model (signature rebuilt byte-identical)"
   else bad "$f: independent checker: $d"; fi
   ro=$(llvm-readobj --all --macho-segment "$work/$f.macho" 2>&1) || bad "$f: llvm-readobj failed"
-  if grep -qi 'warning\|error\|invalid\|truncated' <<<"$ro"; then bad "$f: llvm-readobj complains"; fi
+  if grep -Eqi 'warning|error|invalid|truncated' <<<"$ro"; then bad "$f: llvm-readobj complains"; fi
   for pat in 'Format: Mach-O arm64' 'FileType: Executable' 'MH_PIE' 'Name: __PAGEZERO' 'Name: __LINKEDIT'; do
     grep -q "$pat" <<<"$ro" || bad "$f: llvm-readobj output lacks '$pat'"
   done

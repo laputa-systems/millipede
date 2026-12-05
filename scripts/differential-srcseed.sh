@@ -31,9 +31,9 @@ copy="$(mktemp -d)"
 trap 'rm -rf "$copy"' EXIT
 tar --exclude=./scratch --exclude=./.git -cf - . | tar -xf - -C "$copy"
 cd "$copy"
-before="$(md5sum "$file")"
+before="$(sha256sum "$file")"
 perl -0pi -e "$expr" "$file"
-[ "$before" != "$(md5sum "$file")" ] || { echo "srcseed: the seeded bug did not change $file"; exit 1; }
+[ "$before" != "$(sha256sum "$file")" ] || { echo "srcseed: the seeded bug did not change $file"; exit 1; }
 lake build differential >/dev/null
 bad=0
 for f in $fns; do
