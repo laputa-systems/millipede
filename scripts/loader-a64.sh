@@ -43,7 +43,7 @@ kernel_facts() {
   echo "sp16 $sp16"
   echo "xzero $xz"
   # zero bytes: the dump has the expected length and no non-zero byte
-  zero() { [ "$(stat -c %s "$1")" = "$2" ] && ! od -An -v -tx1 "$1" | grep -q '[1-9a-f]'; }
+  zero() { [ "$(wc -c <"$1" | tr -d ' ')" = "$2" ] && ! od -An -v -tx1 "$1" | grep -q '[1-9a-f]'; }
   if zero "$work/frame.bin" $((8 * F)); then echo "framezero 1"; else echo "framezero 0"; fi
   # the permissions of the mapping holding an address (gdb's `info proc mappings`, Perms column)
   perms() {

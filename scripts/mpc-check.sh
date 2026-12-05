@@ -58,7 +58,7 @@ if lake exe mpc nosuch -o "$tmp/x" >/dev/null 2>&1; then echo "mpc-check: unknow
 # the passes, and the ledger names the passes that ran. `--no-opt` compiles it unoptimised.
 for name in $(lake exe mpc --list | cut -f1); do
   lake exe mpc "$name" -o "$tmp/opt-$name" >/dev/null || { echo "mpc-check: $name: refused"; fail=1; continue; }
-  { grep -q "^optimised : " "$tmp/opt-$name.ledger.txt" && ! grep -q "^optimised : none\|FALLBACK" "$tmp/opt-$name.ledger.txt"; } ||
+  { grep -q "^optimised : " "$tmp/opt-$name.ledger.txt" && ! grep -Eq "^optimised : none|FALLBACK" "$tmp/opt-$name.ledger.txt"; } ||
     { echo "mpc-check: $name: not compiled with every pass: $(grep '^optimised' "$tmp/opt-$name.ledger.txt")"; fail=1; }
   lake exe mpc --no-opt "$name" -o "$tmp/noopt-$name" >/dev/null || { echo "mpc-check: $name --no-opt: refused"; fail=1; continue; }
   grep -q "^optimised : none (" "$tmp/noopt-$name.ledger.txt" || { echo "mpc-check: $name --no-opt: ledger names passes"; fail=1; }

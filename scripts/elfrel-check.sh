@@ -210,7 +210,7 @@ run() {
 input_of() {
   case $1 in
     revchunks-*) echo "abcdefghijklmnopqrstuvwxyz0123456789" ;;
-    *) echo -n "" ;;
+    *) printf '' ;;
   esac
 }
 

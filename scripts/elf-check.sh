@@ -43,8 +43,8 @@ for f in hello two; do
   grep -A1 'GNU_STACK' <<<"$out" | grep -Eq 'RW[[:space:]]' || bad "$f.elf: GNU_STACK is not RW"
   grep -Eq 'LOAD.*' <<<"$out" && grep -A1 'LOAD' <<<"$out" | grep -q 'R E' \
     || bad "$f.elf: code segment is not R E"
-  if readelf -h -l "$work/$f.elf" 2>&1 | grep -qi 'warning\|error'; then
-    bad "$f.elf: readelf warnings"; readelf -h -l "$work/$f.elf" 2>&1 | grep -i 'warning\|error'
+  if readelf -h -l "$work/$f.elf" 2>&1 | grep -Eqi 'warning|error'; then
+    bad "$f.elf: readelf warnings"; readelf -h -l "$work/$f.elf" 2>&1 | grep -Ei 'warning|error'
   fi
   chmod +x "$work/$f.elf"
   set +e; "$QEMU" "$work/$f.elf"; rc=$?; set -e

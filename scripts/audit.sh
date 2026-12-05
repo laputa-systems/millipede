@@ -73,14 +73,14 @@ missing=0
 listed=$(grep -oE '^- `[A-Za-z0-9_.'"'"']+\.Statement` —' doc/open-claims.md | sed -E 's/^- `([^`]+)` —$/\1/' || true)
 while IFS= read -r name; do
   [ -z "$name" ] && continue
-  if grep -rqE "^\s*theorem [A-Za-z0-9_.']+ *: *([A-Za-z0-9_]+\.)*${name//./\\.}( |$)" \
+  if grep -rqE "^[[:space:]]*theorem [A-Za-z0-9_.']+ *: *([A-Za-z0-9_]+\.)*${name//./\\.}( |$)" \
        --include='*.lean' Millipede; then
     echo "proved: $name"; continue
   fi
   if grep -qxF "$name" <<<"$listed"; then echo "open (listed): $name"; continue; fi
   echo "audit: '$name' is a .Statement def but is neither proved nor an entry of the open-claims list of doc/open-claims.md"
   missing=1
-done < <(grep -rhoE '^\s*(private |protected )?(noncomputable )?def [A-Za-z0-9_.'"'"']+\.Statement\b' \
+done < <(grep -rhoE '^[[:space:]]*(private |protected )?(noncomputable )?def [A-Za-z0-9_.'"'"']+\.Statement\b' \
            --include='*.lean' Millipede Tests 2>/dev/null \
          | sed -E 's/.* def ([A-Za-z0-9_.'"'"']+)$/\1/; s/^def //' | sort -u)
 [ "$missing" -eq 0 ] || exit 1

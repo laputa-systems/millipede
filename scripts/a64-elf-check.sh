@@ -55,7 +55,7 @@ for pat in 'Class:[[:space:]]+ELF64' 'Type:[[:space:]]+EXEC' 'Machine:[[:space:]
 done
 [ "$(grep -c 'LOAD.*0x10000$' <<<"$out")" = 3 ] || bad "echo.elf: expected three PT_LOADs aligned to 64 KiB"
 grep 'GNU_STACK' <<<"$out" | grep -Eq ' RW ' || bad "echo.elf: GNU_STACK is not RW"
-if grep -qi 'warning\|error' <<<"$out"; then bad "echo.elf: readelf warnings"; fi
+if grep -Eqi 'warning|error' <<<"$out"; then bad "echo.elf: readelf warnings"; fi
 if lint=$(eu-elflint --strict "$elf" 2>&1); then note "eu-elflint --strict accepts echo.elf"
 else bad "eu-elflint --strict: $lint"; fi
 
